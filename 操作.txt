@@ -1,38 +1,55 @@
-使用  bash 命令
-要在share文件下右键open git bash here
+在当前这个名为 `DE的html` 的本地仓库文件夹中（已包含 `.git` 目录），只需通过 Git Bash 执行常规的“查看状态 → 添加文件 → 提交更改 → 推送到远程”四步操作即可将新文件夹 `261118443-UtkuGumus` 推送到 GitHub。
 
-git add .      //第一步把新文件夹和文件都添加到准备上传的暂存区（注意最后是一个英文句号 .，代表添加所有变化）：
-git commit -m "删除了旧主页，新增了20260714A网页"   //第二步提交更新
-git push origin main      //第三步更新到GitHub
+*(注：如果 `261118443-UtkuGumus` 是一个空文件夹，Git 默认不会追踪空目录，请确保里面至少包含一个文件。)*
 
+### 操作步骤
 
-
-
-把自己的的git文件 同步到GitHub
-
-git config --global user.name "Kevin10th"    //设置用户名
-git config --global user.email "your_email@example.com"    //设置邮箱
-
-ssh-keygen -t ed25519 -C "your_email@example.com"     //生成SSH密钥
-敲回车后，屏幕上会连续出现几次提示（问你存放在哪、要不要设置密码），你不需要输入任何内容，一路「连续按 3 次回车」即可。
-
-clip < ~/.ssh/id_ed25519.pub   //我们现在要把刚刚生成的这把“钥匙”复制下来，放到 GitHub 网站上。
+1. **在当前目录打开 Git Bash**
+* 在文件资源管理器的空白处（如图中列表下方空白区域）点击**鼠标右键**，选择 **Open Git Bash here**（或在 Win11 右键菜单中点击“显示更多选项”后找到它）。
+* *验证成功*：弹出的终端窗口中，提示符路径末尾应显示 `/DE的html` 并在括号内标注当前分支名（如 `(main)` 或 `(master)`）。
 
 
-第五步：去 GitHub 网站贴上这把“钥匙”
-打开 GitHub 网页，点击右上角你的头像，在下拉菜单中点击 Settings（个人设置，不是仓库设置哦）。
-在左侧菜单栏中，找到并点击 SSH and GPG keys。
-点击右上角绿色的 New SSH key 按钮。
-在弹出的页面中：
-Title（标题）：随便填一个，比如 My PC 或 My Laptop。
-Key（内容）：在巨大的输入框里点击鼠标右键，选择粘贴（或者直接按 Ctrl + V）。你会看到一长串以 ssh-ed25519 开头的代码。
-点击下方的 Add SSH key 按钮保存（可能需要你输入一次 GitHub 登录密码进行确认）。
-大功告成！现在你的电脑和 GitHub 已经安全地“手拉手”了。
-准备好之后告诉我，我们马上进行最后一步：把仓库下载（Clone）到本地，然后用命令一键上传新网页！
+2. **查看当前仓库状态（确认新文件夹已被识别）**
+```bash
+git status
+
+```
 
 
-mkdir -p ~/.ssh     //中文报错， 使用强制创建
-ssh-keygen -t ed25519 -C "kailongkailong527@gmail.com" -f ~/.ssh/id_ed25519    //重新生成密钥（手动指定保存路径）
-如果顺利，你就会看到那一幅由符号组成的“小字符画”了！
+* *验证成功*：终端输出中会在 `Untracked files:` 下方以红色字体列出 `261118443-UtkuGumus/`。
 
-clip < ~/.ssh/id_ed25519.pub   //复制钥匙内容
+
+3. **将新文件夹添加到暂存区**
+```bash
+git add 261118443-UtkuGumus
+
+```
+
+
+*(如果想一次性添加当前目录下所有改动，也可以直接运行 `git add .`)*
+* *验证成功*：命令无报错直接换行；再次输入 `git status` 时，该文件夹内的文件会变成绿色字体，显示在 `Changes to be committed:` 下方。
+
+
+4. **提交更改到本地仓库**
+```bash
+git commit -m "Add 261118443-UtkuGumus"
+
+```
+
+
+* *验证成功*：终端会返回提交哈希值以及变更摘要（例如 `1 file changed, ...`）。
+
+
+5. **推送到 GitHub 远程仓库**
+```bash
+git push
+
+```
+
+* *验证成功*：终端显示 `Writing objects: 100%` 及 `... -> main`（或 `master`），刷新你的 GitHub 网页仓库即可看到该文件夹。
+
+
+
+
+
+https://kevin10th.github.io/share/新的文件名
